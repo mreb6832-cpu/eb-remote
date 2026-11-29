@@ -1,259 +1,268 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2329486273161479"
-     crossorigin="anonymous"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071326">
-  <meta name="description" content="EBCONTROL is a modern universal Smart TV remote experience for compatible TVs.">
-  <title>EBCONTROL | Universal TV Remote</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      background: #071326;
-      color: white;
-      min-height: 100vh;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 7%;
-      border-bottom: 1px solid #203454;
-    }
-
-    .logo {
-      font-size: 27px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    .logo span {
-      color: #08baff;
-    }
-
-    nav a {
-      color: #c5d5ed;
-      text-decoration: none;
-      margin-left: 25px;
-      font-size: 14px;
-    }
-
-    nav a:hover {
-      color: #08baff;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 85px 20px 55px;
-      background: radial-gradient(circle at top, #12396c, transparent 65%);
-    }
-
-    .hero h1 {
-      font-size: clamp(35px, 6vw, 65px);
-      margin-bottom: 20px;
-    }
-
-    .hero h1 span {
-      color: #08baff;
-    }
-
-    .hero p {
-      color: #a9bad4;
-      font-size: 17px;
-      line-height: 1.7;
-      max-width: 600px;
-      margin: auto;
-    }
-
-    .hero button {
-      margin-top: 30px;
-      padding: 15px 32px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #087cff, #08baff);
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .hero button:hover {
-      opacity: .85;
-    }
-
-    .section {
-      padding: 35px 7%;
-      text-align: center;
-    }
-
-    .section h2 {
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .section > p {
-      color: #9fb1ca;
-      margin-bottom: 30px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 20px;
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    .feature {
-      background: #10213c;
-      border: 1px solid #233c61;
-      padding: 28px 20px;
-      border-radius: 15px;
-    }
-
-    .feature .icon {
-      font-size: 35px;
-      margin-bottom: 15px;
-    }
-
-    .feature h3 {
-      margin-bottom: 10px;
-    }
-
-    .feature p {
-      color: #9fb1ca;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .brands {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-      margin-top: 25px;
-    }
-
-    .brands span {
-      background: #10213c;
-      border: 1px solid #29466e;
-      border-radius: 9px;
-      padding: 13px 22px;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      margin-top: 45px;
-      border-top: 1px solid #203454;
-      color: #8296b5;
-      font-size: 13px;
-    }
-
-    @media(max-width: 650px) {
-      header {
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      nav a {
-        margin: 0 7px;
-        font-size: 12px;
-      }
-
-      .hero {
-        padding-top: 60px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EB-REMOTE — Smart TV Remote</title>
+  
+  <!-- PWA Meta Tags -->
+  <meta name="description" content="EB-REMOTE: Modern, responsive Smart TV remote control web application and PWA." />
+  <meta name="theme-color" content="#030819" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EB-REMOTE" />
+  
+  <!-- Manifest & Icons -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  
+  <!-- Preconnect Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
-
 <body>
-  <header>
-    <div class="logo">EB<span>CONTROL</span></div>
+  <!-- Background Glow FX -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#features">Features</a>
-      <a href="#brands">TV Brands</a>
-    </nav>
-  </header>
-
-  <section class="hero" id="home">
-    <h1>Control Your TV.<br><span>Anywhere.</span></h1>
-
-    <p>
-      Welcome to EBCONTROL, your smart universal TV remote.
-      Enjoy a modern and simple way to manage compatible
-      Smart TVs from your phone.
-    </p>
-
-    <button onclick="showMessage()">
-      Get Started →
-    </button>
-  </section>
-
-  <section class="section" id="features">
-    <h2>Why Choose EBCONTROL?</h2>
-    <p>Everything you need in one smart remote experience.</p>
-
-    <div class="features">
-      <div class="feature">
-        <div class="icon">📱</div>
-        <h3>Easy to Use</h3>
-        <p>Simple controls designed for phones and computers.</p>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="15" rx="3"></rect>
+            <polyline points="17 2 12 7 7 2"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">EB-REMOTE</span>
+          <span class="brand-tag">SMART CONTROLLER</span>
+        </div>
       </div>
 
-      <div class="feature">
-        <div class="icon">📺</div>
-        <h3>Smart TV Support</h3>
-        <p>Designed for popular Smart TV brands.</p>
+      <div class="header-actions">
+        <!-- Bridge Status Pill -->
+        <button id="bridgeStatusBtn" class="status-pill status-disconnected" title="Local Bridge Status">
+          <span class="status-dot"></span>
+          <span class="status-label" id="bridgeStatusLabel">Bridge: Offline</span>
+        </button>
+
+        <!-- Bridge Settings Toggle -->
+        <button id="settingsBtn" class="icon-btn" aria-label="Bridge Settings" title="Configure Local Bridge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Hero / Search Action Section -->
+      <section class="hero-section">
+        <div class="radar-container" id="radarContainer">
+          <div class="radar-ring radar-ring-1"></div>
+          <div class="radar-ring radar-ring-2"></div>
+          <div class="radar-ring radar-ring-3"></div>
+          <div class="radar-center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
+              <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
+              <circle cx="12" cy="12" r="2"></circle>
+              <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
+              <path d="M19.1 4.9C23 8.8 23 15.2 19.1 19.1"></path>
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="hero-title">Discover Your Smart TV</h1>
+        <p class="hero-subtitle">Scan your Wi-Fi network to connect and control your TV instantly.</p>
+
+        <!-- Big Search Button -->
+        <button id="searchTvBtn" class="btn-primary search-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="btn-text">SEARCH FOR TV</span>
+          <div class="btn-spinner hidden" id="searchSpinner"></div>
+        </button>
+      </section>
+
+      <!-- Status Notification / Banner -->
+      <div id="noticeBanner" class="notice-banner hidden">
+        <div class="notice-icon" id="noticeIcon"></div>
+        <div class="notice-content">
+          <h4 class="notice-title" id="noticeTitle">Network Notice</h4>
+          <p class="notice-message" id="noticeMessage">Searching local network...</p>
+        </div>
+        <button id="noticeCloseBtn" class="notice-close" aria-label="Close Notice">&times;</button>
       </div>
 
-      <div class="feature">
-        <div class="icon">⚡</div>
-        <h3>Modern Design</h3>
-        <p>A clean, fast and professional user experience.</p>
+      <!-- Discovered Devices Section -->
+      <section class="devices-section" id="discoveredSection">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2 class="section-title">Discovered TVs</h2>
+            <span class="count-badge" id="discoveredCount">0</span>
+          </div>
+          <button id="refreshSearchBtn" class="btn-subtle" title="Refresh Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6"></path>
+              <path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+            </svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+
+        <!-- Devices List Container -->
+        <div class="device-list" id="discoveredList">
+          <!-- Empty State -->
+          <div class="empty-state" id="discoveredEmpty">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="7" width="20" height="15" rx="2"></rect>
+                <polyline points="17 2 12 7 7 2"></polyline>
+              </svg>
+            </div>
+            <p class="empty-text">No Smart TVs discovered yet.</p>
+            <p class="empty-subtext">Click "SEARCH FOR TV" above to scan your local network.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recently Connected Section -->
+      <section class="devices-section" id="recentsSection">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2 class="section-title">Recent Connections</h2>
+          </div>
+          <button id="clearRecentsBtn" class="btn-subtle text-muted" title="Clear History">Clear</button>
+        </div>
+
+        <div class="device-list" id="recentsList">
+          <div class="empty-state" id="recentsEmpty">
+            <p class="empty-text text-muted">No recent connections.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manual Connection Card -->
+      <section class="manual-connect-card">
+        <div class="card-header">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="card-title-group">
+            <h3>Direct IP Connection</h3>
+            <p>Know your TV's local IP address? Connect directly.</p>
+          </div>
+        </div>
+
+        <form id="manualConnectForm" class="manual-form">
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="manualIp">TV IP Address</label>
+              <input type="text" id="manualIp" placeholder="192.168.1.150" required pattern="^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$" />
+            </div>
+            <div class="form-group flex-1">
+              <label for="manualBrand">TV Brand</label>
+              <select id="manualBrand">
+                <option value="samsung">Samsung Tizen</option>
+                <option value="lg">LG webOS</option>
+                <option value="roku">Roku TV</option>
+                <option value="androidtv">Android TV / Google TV</option>
+                <option value="generic">Generic Smart TV / UPnP</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-secondary" id="manualConnectSubmit">Connect by IP</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p class="footer-note">EB-REMOTE &bull; Local Bridge Architecture for Zero-Lag Control</p>
+    </footer>
+  </div>
+
+  <!-- Settings / Bridge Config Modal -->
+  <div class="modal-overlay hidden" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Local Bridge Configuration</h3>
+        <button class="modal-close" id="closeSettingsModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Web browsers block raw UDP/SSDP discovery directly due to web security sandboxing. The EB-REMOTE Local Bridge server runs on your network to discover and forward commands to your TV.
+        </p>
+
+        <form id="bridgeConfigForm">
+          <div class="form-group">
+            <label for="bridgeUrlInput">Bridge Server URL</label>
+            <input type="url" id="bridgeUrlInput" value="http://localhost:3000" placeholder="http://localhost:3000 or http://192.168.1.X:3000" required />
+            <span class="field-hint">Default: http://localhost:3000</span>
+          </div>
+
+          <div class="bridge-test-row">
+            <button type="button" class="btn-subtle" id="testBridgeBtn">Test Connection</button>
+            <span class="test-result" id="bridgeTestResult"></span>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary">Save Settings</button>
+          </div>
+        </form>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section class="section" id="brands">
-    <h2>Supported TV Brands</h2>
-    <p>Our planned TV compatibility list.</p>
-
-    <div class="brands">
-      <span>LG</span>
-      <span>Samsung</span>
-      <span>Sony</span>
-      <span>Hisense</span>
-      <span>TCL</span>
-      <span>Philips</span>
-      <span>Android TV</span>
-      <span>Google TV</span>
+  <!-- Pairing Code Modal (e.g., for LG/Samsung TVs requiring on-screen PIN) -->
+  <div class="modal-overlay hidden" id="pairingModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>TV Pairing Verification</h3>
+        <button class="modal-close" id="closePairingModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="pairingPrompt">Enter the pairing PIN displayed on your TV screen:</p>
+        <form id="pairingForm">
+          <div class="form-group">
+            <input type="text" id="pairingPinInput" class="pin-input" placeholder="0000" maxlength="8" autocomplete="one-time-code" required />
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary">Confirm PIN</button>
+          </div>
+        </form>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <footer>
-    <p>© 2026 EBCONTROL. All rights reserved.</p>
-    <p>Smart Control. Better Entertainment.</p>
-  </footer>
-
+  <!-- Scripts -->
+  <script src="js/discovery.js"></script>
+  <script src="js/connection.js"></script>
+  <script src="js/app.js"></script>
   <script>
-    function showMessage() {
-      window.location.href = "remote.html";
+    // Register PWA Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('[EB-REMOTE] ServiceWorker registered with scope:', reg.scope))
+          .catch(err => console.error('[EB-REMOTE] ServiceWorker registration failed:', err));
+      });
     }
   </script>
 </body>
