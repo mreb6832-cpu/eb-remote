@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EB-REMOTE — Active Remote</title>
+
+  <!-- PWA & Theme Meta Tags -->
+  <meta name="theme-color" content="#030819" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EB-REMOTE" />
+
+  <!-- Manifest & Favicon -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Ambient Glow Effects -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Header with Connected Device Status -->
+    <header class="app-header">
+      <a href="index.html" class="icon-btn" title="Back to Devices" aria-label="Back to Devices">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+
+      <div class="active-tv-info">
+        <div class="device-text">
+          <h2 id="activeTvName" class="active-tv-name">Connecting...</h2>
+          <div class="device-meta">
+            <span id="activeTvIp" class="device-ip">0.0.0.0</span>
+            <span id="activeTvBrand" class="brand-badge generic">TV</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="disconnectBtn" class="btn-disconnect" title="Disconnect TV">Disconnect</button>
+    </header>
+
+    <!-- Mini Feedback Toast -->
+    <div id="remoteNotice" class="remote-notice hidden">Command Sent</div>
+
+    <!-- Main Remote Body -->
+    <main class="remote-body">
+      <!-- Mode View Toggle Bar -->
+      <div class="nav-actions-row">
+        <button id="modeKeypadBtn" class="nav-pill-btn active">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span>Keypad</span>
+        </button>
+
+        <button id="modeTouchpadBtn" class="nav-pill-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <line x1="12" y1="16" x2="12" y2="20"></line>
+          </svg>
+          <span>Touchpad</span>
+        </button>
+
+        <button id="keyboardToggleBtn" class="icon-btn" title="Open Keyboard" aria-label="Open Keyboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <line x1="6" y1="8" x2="6.01" y2="8"></line>
+            <line x1="10" y1="8" x2="10.01" y2="8"></line>
+            <line x1="14" y1="8" x2="14.01" y2="8"></line>
+            <line x1="18" y1="8" x2="18.01" y2="8"></line>
+            <line x1="6" y1="12" x2="6.01" y2="12"></line>
+            <line x1="18" y1="12" x2="18.01" y2="12"></line>
+            <line x1="7" y1="16" x2="17" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- KEYPAD VIEW -->
+      <div id="keypadView" class="remote-grid">
+        <!-- Top Row: Power & Audio Mute & Source -->
+        <div class="remote-top-bar">
+          <button class="btn-remote btn-circle" data-cmd="MUTE" aria-label="Mute Audio" title="Mute">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <button class="btn-remote btn-power" data-cmd="POWER" aria-label="Toggle Power" title="Power">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+              <line x1="12" y1="2" x2="12" y2="12"></line>
+            </svg>
+          </button>
+
+          <button class="btn-remote btn-circle" data-cmd="SOURCE" aria-label="Input Source" title="Source">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 17l6-6-6-6"></path>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Directional D-Pad Navigation -->
+        <div class="dpad-container" id="dpadContainer">
+          <button class="dpad-btn dpad-up" data-cmd="UP" aria-label="Navigate Up">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </button>
+
+          <button class="dpad-btn dpad-left" data-cmd="LEFT" aria-label="Navigate Left">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <button class="btn-remote dpad-ok" data-cmd="OK" aria-label="OK / Enter">
+            OK
+          </button>
+
+          <button class="dpad-btn dpad-right" data-cmd="RIGHT" aria-label="Navigate Right">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <button class="dpad-btn dpad-down" data-cmd="DOWN" aria-label="Navigate Down">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Secondary Controls: Back, Home, Menu -->
+        <div class="nav-actions-row">
+          <button class="nav-pill-btn" data-cmd="BACK" aria-label="Back">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <button class="nav-pill-btn" data-cmd="HOME" aria-label="Home">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Home</span>
+          </button>
+
+          <button class="nav-pill-btn" data-cmd="MENU" aria-label="Menu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+        </div>
+
+        <!-- Rockers Section: Volume & Channel -->
+        <div class="rocker-section">
+          <!-- Volume Rocker -->
+          <div class="rocker-col">
+            <button class="rocker-btn" data-cmd="VOLUME_UP" aria-label="Volume Up">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <span class="rocker-label">VOL</span>
+            <button class="rocker-btn" data-cmd="VOLUME_DOWN" aria-label="Volume Down">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Media Center Controls (Play/Pause, Rewind, Fast Forward) -->
+          <div class="playback-center">
+            <div class="playback-row">
+              <button class="btn-remote btn-circle" data-cmd="REWIND" aria-label="Rewind">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="11 19 2 12 11 5 11 19"></polygon>
+                  <polygon points="22 19 13 12 22 5 22 19"></polygon>
+                </svg>
+              </button>
+
+              <button class="btn-remote btn-circle" data-cmd="PLAY_PAUSE" aria-label="Play / Pause">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </button>
+
+              <button class="btn-remote btn-circle" data-cmd="FAST_FORWARD" aria-label="Fast Forward">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13 19 22 12 13 5 13 19"></polygon>
+                  <polygon points="2 19 11 12 2 5 2 19"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Channel Rocker -->
+          <div class="rocker-col">
+            <button class="rocker-btn" data-cmd="CHANNEL_UP" aria-label="Channel Up">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </button>
+            <span class="rocker-label">CH</span>
+            <button class="rocker-btn" data-cmd="CHANNEL_DOWN" aria-label="Channel Down">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- App Shortcuts -->
+        <div class="app-shortcuts-section">
+          <div class="app-shortcuts-grid">
+            <button class="app-shortcut-btn" data-cmd="APP" data-param="netflix">
+              <span style="color:#e50914;font-weight:900;">NETFLIX</span>
+            </button>
+            <button class="app-shortcut-btn" data-cmd="APP" data-param="youtube">
+              <span style="color:#ff0000;font-weight:900;">YouTube</span>
+            </button>
+            <button class="app-shortcut-btn" data-cmd="APP" data-param="prime">
+              <span style="color:#00a8e1;font-weight:900;">Prime</span>
+            </button>
+            <button class="app-shortcut-btn" data-cmd="APP" data-param="spotify">
+              <span style="color:#1db954;font-weight:900;">Spotify</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOUCHPAD VIEW -->
+      <div id="touchpadView" class="hidden">
+        <div class="touchpad-area" id="touchpadSurface">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" color="#00d2ff" style="margin-bottom:10px;">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3v18M3 12h18"></path>
+          </svg>
+          <p class="touchpad-hint">Swipe in any direction to navigate.</p>
+          <p class="touchpad-hint" style="margin-top:4px;">Tap anywhere to select (OK).</p>
+        </div>
+      </div>
+
+      <!-- KEYBOARD DRAWER -->
+      <div id="keyboardDrawer" class="modal-card hidden" style="margin-top:10px;">
+        <div class="modal-header">
+          <h3>TV Keyboard Input</h3>
+          <button id="closeKeyboardBtn" class="modal-close">&times;</button>
+        </div>
+        <div class="form-group">
+          <input type="text" id="tvTextInput" placeholder="Type text to send to TV..." autocomplete="off" />
+        </div>
+        <div class="modal-actions" style="margin-top:12px;">
+          <button id="sendTextBtn" class="btn-primary">Send to TV</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/discovery.js"></script>
+  <script src="js/connection.js"></script>
+  <script src="js/remote.js"></script>
+</body>
+</html>
