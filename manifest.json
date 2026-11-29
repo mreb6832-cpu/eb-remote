@@ -1,0 +1,52 @@
+{
+  "name": "EB-REMOTE — Smart TV Remote Control",
+  "short_name": "EB-REMOTE",
+  "description": "Modern, responsive Smart TV remote control Progressive Web App with local-network discovery and zero-lag control.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030819",
+  "theme_color": "#030819",
+  "categories": ["utilities", "entertainment"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Discover TVs",
+      "short_name": "Discover",
+      "description": "Scan Wi-Fi for compatible Smart TVs",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "icons/icon.svg",
+          "sizes": "any"
+        }
+      ]
+    },
+    {
+      "name": "Open Remote",
+      "short_name": "Remote",
+      "description": "Open active TV remote control",
+      "url": "./remote.html",
+      "icons": [
+        {
+          "src": "icons/icon.svg",
+          "sizes": "any"
+        }
+      ]
+    }
+  ]
+}
